@@ -1292,7 +1292,13 @@ describe("ACP event mapper", () => {
 
 	it("surfaces retries and fallback transitions to the ACP client", () => {
 		const retry = mapAgentSessionEventToAcpSessionUpdates(
-			{ type: "auto_retry_start", attempt: 1, maxAttempts: 3, delayMs: 2400, errorMessage: "503 No available\naccounts" },
+			{
+				type: "auto_retry_start",
+				attempt: 1,
+				maxAttempts: 3,
+				delayMs: 2400,
+				errorMessage: "503 No available\naccounts",
+			},
 			"session-1",
 		);
 		expectAcpNotifications(retry);
